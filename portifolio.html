@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simuruna Ltd — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a08;
+    --surface: #111110;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f5f0e8;
+    --muted: #6b6858;
+    --accent: #d4572a;
+    --border: rgba(201,168,76,0.18);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,8,0.85);
+    backdrop-filter: blur(12px);
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .nav-logo span {
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 4rem 6rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.7);
+    max-width: 440px;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.65s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1.2rem;
+    animation: fadeUp 0.8s 0.8s ease both;
+  }
+
+  .btn-primary {
+    padding: 0.9rem 2.4rem;
+    background: var(--gold);
+    color: var(--bg);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    padding: 0.9rem 2.4rem;
+    background: transparent;
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s, color 0.3s, transform 0.2s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 80% at 60% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(212,87,42,0.06) 0%, transparent 60%);
+  }
+
+  .hero-ring {
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    position: relative;
+    animation: spin 30s linear infinite;
+  }
+
+  .hero-ring::before {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .hero-ring::after {
+    content: '';
+    position: absolute;
+    inset: 80px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.06);
+  }
+
+  .ring-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    top: -4px; left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 12px var(--gold);
+  }
+
+  .hero-monogram {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.07);
+    letter-spacing: -0.04em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 4rem;
+    left: 4rem;
+    display: flex;
+    gap: 3rem;
+    animation: fadeUp 0.8s 1s ease both;
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 4rem;
+    margin: 1rem 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-mark {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ─── ABOUT ─── */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 1.2rem;
+    line-height: 1.8;
+  }
+
+  .about-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .value-card {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    background: rgba(201,168,76,0.03);
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .value-card:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  .value-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .value-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .value-desc {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 480px;
+  }
+
+  .about-card-main {
+    position: absolute;
+    top: 0; left: 0; right: 60px;
+    bottom: 60px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(212,87,42,0.05));
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .about-card-main .big-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 9rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+  }
+
+  .about-card-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 200px; height: 200px;
+    background: rgba(212,87,42,0.08);
+    border: 1px solid rgba(212,87,42,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-card-accent .year {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--accent);
+  }
+
+  .about-card-accent .year-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { border-bottom: 1px solid var(--border); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--bg);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    cursor: default;
+  }
+
+  .service-card:hover { background: rgba(201,168,76,0.04); }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  .project-card {
+    background: var(--bg);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .project-card:hover { background: rgba(201,168,76,0.03); }
+
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .project-img-placeholder {
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(212,87,42,0.06));
+    border: 1px solid var(--border);
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: rgba(201,168,76,0.2);
+  }
+
+  .project-card.featured .project-img-placeholder {
+    height: 100%;
+    min-height: 280px;
+    margin-bottom: 0;
+    font-size: 5rem;
+  }
+
+  .project-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: gap 0.3s;
+  }
+
+  .project-link:hover { gap: 0.9rem; }
+
+  /* ─── TEAM ─── */
+  #team { border-bottom: 1px solid var(--border); }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .team-card {
+    text-align: center;
+    transition: transform 0.3s;
+  }
+
+  .team-card:hover { transform: translateY(-6px); }
+
+  .team-avatar {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(212,87,42,0.1));
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold);
+    transition: border-color 0.3s;
+  }
+
+  .team-card:hover .team-avatar { border-color: var(--gold); }
+
+  .team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+
+  .team-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .team-bio {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .contact-inner .section-title { margin-bottom: 1rem; }
+
+  .contact-inner p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.65);
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  .contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-item {
+    text-align: center;
+  }
+
+  .contact-item-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .contact-item-value {
+    font-size: 0.95rem;
+    color: var(--cream);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 2.5rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    section { padding: 4rem 2rem; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: 1; grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Simuruna<span>.</span>Ltd</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-tag">Est. 2018 · Excellence in Every Endeavour</p>
+    <h1 class="hero-title">Simuruna<br><em>Ltd</em></h1>
+    <p class="hero-subtitle">Building the future, together.</p>
+    <p class="hero-desc">We are a multidisciplinary firm delivering transformative solutions across technology, consulting, and enterprise development — rooted in Africa, operating globally.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Our Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual"></div>
+    <div class="hero-monogram">SL</div>
+    <div class="hero-ring"><div class="ring-dot"></div></div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">120+</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">47</div>
+      <div class="stat-label">Clients Served</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text reveal">
+    <p class="section-label">Who We Are</p>
+    <h2 class="section-title">Driven by <em>purpose,</em><br>powered by expertise.</h2>
+    <p>Simuruna Ltd was founded on the principle that great organisations are built on trust, craft, and an unwavering commitment to results. We bring together diverse expertise under one roof to help businesses grow, adapt, and lead.</p>
+    <p>From strategic advisory to digital transformation, our team works at the intersection of ideas and execution — delivering measurable impact for every client we serve.</p>
+
+    <div class="about-values">
+      <div class="value-card">
+        <div class="value-icon">◆</div>
+        <div class="value-title">Integrity</div>
+        <div class="value-desc">Transparent, ethical dealings in every engagement.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">◈</div>
+        <div class="value-title">Innovation</div>
+        <div class="value-desc">Creative solutions to complex, real-world challenges.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">◉</div>
+        <div class="value-title">Excellence</div>
+        <div class="value-desc">Uncompromising quality in everything we produce.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">◎</div>
+        <div class="value-title">Partnership</div>
+        <div class="value-desc">Your success is the measure of ours.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-visual reveal">
+    <div class="about-card-main">
+      <div class="big-letter">S</div>
+    </div>
+    <div class="about-card-accent">
+      <div class="year">2018</div>
+      <div class="year-label">Year<br>Founded</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Our <em>Services</em></h2>
+    </div>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01 ──</div>
+      <h3 class="service-title">Digital Transformation</h3>
+      <p class="service-desc">Guiding organisations through technology-led change — from legacy modernisation to cloud-native architecture and beyond.</p>
+      <div class="service-tags">
+        <span class="tag">Cloud</span><span class="tag">DevOps</span><span class="tag">API Integration</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02 ──</div>
+      <h3 class="service-title">Strategic Consulting</h3>
+      <p class="service-desc">Data-driven advisory services that align business strategy with market opportunities and operational realities.</p>
+      <div class="service-tags">
+        <span class="tag">Strategy</span><span class="tag">Research</span><span class="tag">Planning</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03 ──</div>
+      <h3 class="service-title">Software Engineering</h3>
+      <p class="service-desc">Custom software solutions built to scale — web platforms, mobile applications, enterprise systems, and data pipelines.</p>
+      <div class="service-tags">
+        <span class="tag">Web</span><span class="tag">Mobile</span><span class="tag">Data</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04 ──</div>
+      <h3 class="service-title">Enterprise Training</h3>
+      <p class="service-desc">Capacity building programmes that upskill teams in technology, leadership, and operational best practices.</p>
+      <div class="service-tags">
+        <span class="tag">Workshops</span><span class="tag">Coaching</span><span class="tag">Certification</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05 ──</div>
+      <h3 class="service-title">Brand & Creative</h3>
+      <p class="service-desc">Crafting compelling identities and communications that resonate — from visual design to content strategy.</p>
+      <div class="service-tags">
+        <span class="tag">Branding</span><span class="tag">UX/UI</span><span class="tag">Content</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06 ──</div>
+      <h3 class="service-title">Project Management</h3>
+      <p class="service-desc">End-to-end programme delivery with rigorous governance, risk management, and stakeholder communication.</p>
+      <div class="service-tags">
+        <span class="tag">Agile</span><span class="tag">PMO</span><span class="tag">Governance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">Our Portfolio</p>
+  <h2 class="section-title reveal">Selected <em>Work</em></h2>
+
+  <div class="projects-grid reveal">
+    <div class="project-card featured">
+      <div class="project-img-placeholder">◆</div>
+      <div>
+        <p class="project-category">Digital Transformation · 2024</p>
+        <h3 class="project-name">NationalGrid ERP Overhaul</h3>
+        <p class="project-desc">A full-scale enterprise resource planning transformation for a national utility provider — consolidating 14 legacy systems into a single, unified cloud platform. Delivered 40% operational efficiency gains within the first year.</p>
+        <div class="service-tags" style="margin-bottom:1.5rem">
+          <span class="tag">SAP</span><span class="tag">Cloud Migration</span><span class="tag">Change Mgmt</span>
+        </div>
+        <a href="#" class="project-link">View Case Study →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img-placeholder" style="height:160px;font-size:2.5rem">◈</div>
+      <p class="project-category">Software Engineering · 2023</p>
+      <h3 class="project-name">AgroConnect Platform</h3>
+      <p class="project-desc">A mobile-first marketplace connecting over 12,000 smallholder farmers to buyers across East Africa, with integrated payments and logistics tracking.</p>
+      <a href="#" class="project-link">View Case Study →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img-placeholder" style="height:160px;font-size:2.5rem">◉</div>
+      <p class="project-category">Strategic Consulting · 2023</p>
+      <h3 class="project-name">FinServe Market Entry</h3>
+      <p class="project-desc">Market entry strategy and regulatory navigation for a regional fintech expanding into three new territories, achieving launch within 9 months.</p>
+      <a href="#" class="project-link">View Case Study →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img-placeholder" style="height:160px;font-size:2.5rem">◎</div>
+      <p class="project-category">Brand & Creative · 2022</p>
+      <h3 class="project-name">Heritage Bank Rebrand</h3>
+      <p class="project-desc">Complete brand identity overhaul for a 30-year-old institution — new visual language, tone of voice, branch design, and digital presence.</p>
+      <a href="#" class="project-link">View Case Study →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <p class="section-label reveal">The People</p>
+  <h2 class="section-title reveal">Meet the <em>Team</em></h2>
+
+  <div class="team-grid reveal">
+    <div class="team-card">
+      <div class="team-avatar">SN</div>
+      <div class="team-name">Samuel Nyirenda</div>
+      <div class="team-role">Chief Executive Officer</div>
+      <p class="team-bio">20 years leading enterprise transformation across Sub-Saharan Africa. Former partner at a Big 4 consultancy.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">AM</div>
+      <div class="team-name">Amara Mwangi</div>
+      <div class="team-role">Chief Technology Officer</div>
+      <p class="team-bio">Cloud architect and software strategist with deep expertise in scalable platform design and engineering culture.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">TK</div>
+      <div class="team-name">Tendai Khumalo</div>
+      <div class="team-role">Head of Strategy</div>
+      <p class="team-bio">Economist and strategist specialising in market entry, competitive intelligence, and organisational growth.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">LO</div>
+      <div class="team-name">Lena Otieno</div>
+      <div class="team-role">Creative Director</div>
+      <p class="team-bio">Award-winning designer with a portfolio spanning fintech, FMCG, and public-sector branding across 12 countries.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <p class="section-label">Let's Talk</p>
+    <h2 class="section-title">Ready to <em>build</em><br>something great?</h2>
+    <p>Whether you have a defined project or simply an idea, we'd love to hear from you. Our team is ready to explore how Simuruna Ltd can help you achieve your goals.</p>
+
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-item-label">Email</div>
+        <div class="contact-item-value">hello@simuruna.co</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Phone</div>
+        <div class="contact-item-value">+255 712 000 000</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Location</div>
+        <div class="contact-item-value">Dar es Salaam, Tanzania</div>
+      </div>
+    </div>
+
+    <a href="mailto:hello@simuruna.co" class="btn-primary">Send Us a Message →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Simuruna Ltd</div>
+  <div class="footer-copy">© 2025 Simuruna Ltd · All Rights Reserved</div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
